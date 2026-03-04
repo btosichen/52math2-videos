@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>數學影音學習館：分數的計算</title>
+    <title>數學影音學習館：分數的計算(乘除全集)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
@@ -26,12 +26,10 @@
 
         // --- 圖示組件 ---
         const IconPlay = () => <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-12 h-12 text-white opacity-80"><path fillRule="evenodd" d="M4.5 5.653c0-1.426 1.529-2.33 2.779-1.643l11.54 6.348c1.295.712 1.295 2.573 0 3.285L7.28 19.991c-1.25.687-2.779-.217-2.779-1.643V5.653z" clipRule="evenodd" /></svg>;
-        const IconCheck = () => <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="w-5 h-5 text-green-600"><polyline points="20 6 9 17 4 12" /></svg>;
+        const IconCheck = () => <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="w-4 h-4 text-green-600"><polyline points="20 6 9 17 4 12" /></svg>;
         const IconUser = () => <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6"><path fillRule="evenodd" d="M7.5 6a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM3.751 20.105a8.25 8.25 0 0116.498 0 .75.75 0 01-.437.695A18.683 18.683 0 0112 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 01-.437-.695z" clipRule="evenodd" /></svg>;
-        const IconEdit = () => <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4"><path d="M21.731 2.269a2.625 2.625 0 113.712 3.712l-9.313 9.313a4.5 4.5 0 01-1.676 1.066l-3.692 1.23a.75.75 0 01-.94-.94l1.23-3.692a4.5 4.5 0 011.066-1.676l9.313-9.313zM10.5 13.5l2.533 1.581.854 5.396L3 21l-.554-10.887 5.396.854 1.581 2.533a3 3 0 011.077 0z" /></svg>; 
-        const IconUpload = () => <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>;
 
-        // --- 影片資料庫 (已依照學習順序重新排序) ---
+        // --- 完整影片資料庫 ---
         const VIDEO_DATA = [
             // Stage 1: 基礎概念 (整數 x 分數)
             { id: "UPUmjWD898k", order: 1, cat: "概念", title: "「整數除以2」與「整數乘以1/2」", q: "10 ÷ 2 和 10 × 1/2 的結果一樣嗎？", options: ["一樣", "不一樣"], ans: "一樣" },
@@ -46,7 +44,7 @@
             { id: "NLJV9g5T9G8", order: 8, cat: "例題", title: "整數乘以帶分數：常見錯誤", q: "計算 3 × 1又1/2 時，可以直接算 3 × 1 再加 1/2 嗎？", options: ["不行", "可以"], ans: "不行" },
             { id: "uieoH_YNjqQ", order: 9, cat: "例題", title: "整數乘以帶分數：總結", q: "5 × 3/7 的積是？", options: ["15/7", "8/7", "15/35"], ans: "15/7" },
 
-            // Stage 3: 分數互乘 (分數 x 分數 / 帶分數)
+            // Stage 3: 分數互乘
             { id: "LUgDLJKaKuk", order: 10, cat: "素養動畫", title: "分數乘以分數的意義與計算", q: "分數乘以分數，計算口訣是？", options: ["分母乘分母、分子乘分子", "分母乘分子", "分子乘分母"], ans: "分母乘分母、分子乘分子" },
             { id: "rGWLf_LIm9E", order: 11, cat: "例題", title: "分數乘以分數：想成實際生活例子", q: "1/2 的 1/2 倍 (一半的一半) 是多少？", options: ["1/4", "1", "0"], ans: "1/4" },
             { id: "ErgFx37JmT0", order: 12, cat: "例題", title: "分數乘以分數：三個例子", q: "2/3 × 4/5 等於？", options: ["8/15", "6/8", "8/8"], ans: "8/15" },
@@ -59,104 +57,77 @@
 
             // Stage 5: 規律發現
             { id: "qfwJB2pTQcM", order: 17, cat: "例題", title: "被乘數和積的關係", q: "乘以一個比 1 小的分數，積會比被乘數？", options: ["小", "大", "一樣"], ans: "小" },
-            { id: "AqU4mm6Ggyo", order: 18, cat: "素養動畫", title: "分數計算中被乘數、乘數和積的關係", q: "0.8 × 4/5 的積會比 0.8？(提示: 4/5=0.8)", options: ["小", "大", "不變"], ans: "小" }
+            { id: "AqU4mm6Ggyo", order: 18, cat: "素養動畫", title: "分數計算中被乘數、乘數和積的關係", q: "0.8 × 4/5 的積會比 0.8？(提示: 4/5=0.8)", options: ["小", "大", "不變"], ans: "小" },
+
+            // Stage 6: 分數除以整數 (New!)
+            { id: "8aKsvpZG0wY", order: 19, cat: "概念", title: "分數除以整數的概念", q: "1/2 除以 2，代表把 1/2 再平分成 2 份，結果是？", options: ["1/4", "1", "1/2"], ans: "1/4" },
+            { id: "fF3CA2drUek", order: 20, cat: "素養動畫", title: "分數除以整數的意義與計算", q: "分數除以整數時，可以看作乘以該整數的？", options: ["倒數", "平方", "相反數"], ans: "倒數" },
+            { id: "JgCiN2pr-7w", order: 21, cat: "例題", title: "分數除以整數的計算練習", q: "3/4 ÷ 3 等於多少？", options: ["1/4", "9/4", "3/12"], ans: "1/4" },
+            { id: "dyhXV8TypFc", order: 22, cat: "例題", title: "分數除以整數的基本練習", q: "計算 5/6 ÷ 5 時，分子 5 直接除以 5 得到？", options: ["1/6", "5/30", "1/30"], ans: "1/6" },
+
+            // Stage 7: 代數與約分技巧 (New!)
+            { id: "1sHygdSdgSU", order: 23, cat: "例題", title: "利用約分簡化算式 1", q: "在計算過程中先約分，可以避免數字變得太？", options: ["大", "小", "複雜"], ans: "大" },
+            { id: "m1h8RqSATME", order: 24, cat: "例題", title: "利用約分簡化算式 2", q: "分數相乘時，分子與分母可以互約嗎？", options: ["可以", "不可以"], ans: "可以" },
+            { id: "IGyIUr-Puj4", order: 25, cat: "例題", title: "求出乘數或被乘數 1", q: "若 ( ) × 2 = 1/2，求 ( ) 的算式為？", options: ["1/2 ÷ 2", "1/2 × 2", "2 ÷ 1/2"], ans: "1/2 ÷ 2" },
+            { id: "0Mgw2lH6L7U", order: 26, cat: "例題", title: "求出乘數或被乘數 2", q: "求未知數時，逆運算非常重要。乘法的逆運算是？", options: ["除法", "加法", "減法"], ans: "除法" },
+            { id: "ZdqGV1FcJk8", order: 27, cat: "例題", title: "運用除法求出倍數 1", q: "要算 A 是 B 的幾倍，算式是？", options: ["A ÷ B", "B ÷ A", "A × B"], ans: "A ÷ B" },
+            { id: "cZZUdVmKYWs", order: 28, cat: "概念", title: "面積公式的變換", q: "已知長方形面積與長，求寬的算式是？", options: ["面積 ÷ 長", "面積 × 長", "長 ÷ 面積"], ans: "面積 ÷ 長" }
         ];
 
         function App() {
-            // --- 狀態管理 ---
-            const [user, setUser] = useState({ name: '同學', history: [] }); // history 存已觀看和已答題
+            const [user, setUser] = useState({ name: '同學', history: [] });
             const [activeCategory, setActiveCategory] = useState('全部');
-            const [activeVideo, setActiveVideo] = useState(null); // 目前播放的影片物件
+            const [activeVideo, setActiveVideo] = useState(null);
             const [gasUrl, setGasUrl] = useState("https://script.google.com/macros/s/AKfycbxr4w817Y7RjYRDFVKJtJiAdpLZTqWmSpJBHtP-GJqPaqnHj_PKczSkkYJZtM6JJ1E/exec");
-            const [isSubmitting, setIsSubmitting] = useState(false);
 
-            // 初始化
             useEffect(() => {
-                const savedUser = localStorage.getItem('mathVideoUser');
-                if (savedUser) {
-                    setUser(JSON.parse(savedUser));
-                }
+                const savedUser = localStorage.getItem('mathVideoUserFull');
+                if (savedUser) setUser(JSON.parse(savedUser));
             }, []);
 
-            // 修改姓名
             const handleChangeName = () => {
                 const newName = prompt("請輸入您的姓名：", user.name);
-                if (newName && newName.trim() !== "") {
+                if (newName?.trim()) {
                     const updatedUser = { ...user, name: newName.trim() };
                     setUser(updatedUser);
-                    localStorage.setItem('mathVideoUser', JSON.stringify(updatedUser));
+                    localStorage.setItem('mathVideoUserFull', JSON.stringify(updatedUser));
                 }
             };
 
-            // 記錄操作 (觀看或答題)
             const recordAction = (type, videoId, detail, isCorrect = true) => {
-                // type: 'watch' or 'quiz'
-                const newRecord = {
-                    type,
-                    videoId,
-                    detail, // 影片標題 或 題目+答案
-                    time: new Date().toLocaleString(),
-                    isCorrect
-                };
-                
+                const newRecord = { type, videoId, detail, time: new Date().toLocaleString(), isCorrect };
                 const updatedHistory = [...user.history, newRecord];
                 const updatedUser = { ...user, history: updatedHistory };
                 setUser(updatedUser);
-                localStorage.setItem('mathVideoUser', JSON.stringify(updatedUser));
-                
-                // 自動上傳 GAS
+                localStorage.setItem('mathVideoUserFull', JSON.stringify(updatedUser));
                 submitToGAS(updatedUser, newRecord);
             };
 
-            // 上傳 GAS
             const submitToGAS = async (currentUser, currentRecord) => {
-                // 整理數據格式配合 GAS
-                // 使用原有的格式：name, score(用答對題數代替), correctCount, totalCount, details
                 const quizRecords = currentUser.history.filter(h => h.type === 'quiz');
                 const correctCount = quizRecords.filter(h => h.isCorrect).length;
                 const watchedCount = new Set(currentUser.history.filter(h => h.type === 'watch').map(h => h.videoId)).size;
-                
-                // 建構詳細資訊字串
-                let actionText = "";
-                if(currentRecord.type === 'watch') {
-                    actionText = `[影片觀看] ${currentRecord.detail}`;
-                } else {
-                    actionText = `[測驗作答] ${currentRecord.isCorrect?'O':'X'} (${currentRecord.detail})`;
-                }
+                const actionText = currentRecord.type === 'watch' ? `[觀看] ${currentRecord.detail}` : `[作答] ${currentRecord.isCorrect?'O':'X'} (${currentRecord.detail})`;
 
                 const payload = {
                     name: currentUser.name,
-                    score: correctCount * 10, // 假設一題10分作為分數顯示
+                    score: correctCount * 5, // 總分權重調整
                     correctCount: correctCount,
-                    totalCount: VIDEO_DATA.length, // 總題數 = 影片數
-                    details: `${actionText} | 目前進度: 觀看${watchedCount}/${VIDEO_DATA.length}, 答對${correctCount}/${VIDEO_DATA.length}`
+                    totalCount: VIDEO_DATA.length,
+                    details: `${actionText} | 進度: 觀看${watchedCount}, 答對${correctCount}`
                 };
 
                 try {
-                    await fetch(gasUrl, {
-                        method: 'POST',
-                        mode: 'no-cors',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-                    console.log('Data sent to GAS');
-                } catch (e) {
-                    console.error('GAS Error', e);
-                }
+                    await fetch(gasUrl, { method: 'POST', mode: 'no-cors', body: JSON.stringify(payload) });
+                } catch (e) { console.error('GAS Error', e); }
             };
 
-            // 處理答題
             const handleQuizAnswer = (video, option) => {
                 const isCorrect = option === video.ans;
-                if (isCorrect) {
-                    alert('🎉 答對了！太棒了！');
-                } else {
-                    alert('❌ 答錯囉，再看一次影片試試看？');
-                }
+                alert(isCorrect ? '🎉 太棒了，答對了！' : '❌ 差一點點，再想一下？');
                 recordAction('quiz', video.id, `${video.q} 答:${option}`, isCorrect);
             };
 
-            // 統計數據
             const getProgress = () => {
                 const watchedIds = new Set(user.history.filter(h => h.type === 'watch').map(h => h.videoId));
                 const correctIds = new Set(user.history.filter(h => h.type === 'quiz' && h.isCorrect).map(h => h.videoId));
@@ -164,143 +135,59 @@
             };
 
             const progress = getProgress();
-
-            // 過濾影片
-            const filteredVideos = activeCategory === '全部' 
-                ? VIDEO_DATA 
-                : VIDEO_DATA.filter(v => v.cat === activeCategory);
+            const filteredVideos = activeCategory === '全部' ? VIDEO_DATA : VIDEO_DATA.filter(v => v.cat === activeCategory);
 
             return (
                 <div className="min-h-screen flex flex-col">
-                    {/* Header */}
-                    <header className="bg-white shadow-sm sticky top-0 z-10">
-                        <div className="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+                    <header className="bg-white shadow-sm sticky top-0 z-10 border-b border-blue-100">
+                        <div className="max-w-7xl mx-auto px-4 py-4 flex flex-wrap gap-4 justify-between items-center">
                             <div className="flex items-center gap-3">
-                                <div className="bg-blue-100 p-2 rounded-full"><span className="text-2xl">🎬</span></div>
-                                <div>
-                                    <h1 className="font-bold text-xl text-gray-800 hidden md:block">數學影音學習館</h1>
-                                    <p className="text-xs text-gray-500">分數的計算</p>
-                                </div>
+                                <div className="bg-blue-600 p-2 rounded-lg"><span className="text-white font-bold">數學</span></div>
+                                <h1 className="font-bold text-lg text-gray-800">分數計算全集館</h1>
                             </div>
                             
-                            {/* 進度顯示 */}
-                            <div className="flex items-center gap-4 text-sm md:text-base bg-gray-50 px-4 py-2 rounded-full border border-gray-200">
-                                <div className="flex items-center gap-1 text-blue-600">
-                                    <span className="font-bold">👁️ 觀看: {progress.watched}</span>
-                                    <span className="text-gray-400">/{VIDEO_DATA.length}</span>
-                                </div>
-                                <div className="w-px h-4 bg-gray-300"></div>
-                                <div className="flex items-center gap-1 text-green-600">
-                                    <span className="font-bold">✨ 答對: {progress.correct}</span>
-                                    <span className="text-gray-400">/{VIDEO_DATA.length}</span>
-                                </div>
+                            <div className="flex items-center gap-4 bg-gray-50 px-4 py-2 rounded-xl border border-gray-200 text-sm">
+                                <span className="text-blue-600 font-bold">🎬 觀看 {progress.watched}/{VIDEO_DATA.length}</span>
+                                <span className="text-green-600 font-bold">✅ 答對 {progress.correct}/{VIDEO_DATA.length}</span>
                             </div>
 
-                            <div className="flex items-center gap-3">
-                                <div className="flex items-center gap-2">
+                            <div className="flex items-center gap-4">
+                                <div className="flex items-center gap-1 cursor-pointer hover:text-blue-600" onClick={handleChangeName}>
                                     <IconUser />
                                     <span className="font-bold text-gray-700">{user.name}</span>
+                                    <span className="text-[10px] bg-gray-200 px-1 rounded">修改</span>
                                 </div>
-                                <button onClick={handleChangeName} className="text-sm text-gray-400 hover:text-blue-500 underline ml-2 flex items-center gap-1">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4"><path d="M21.731 2.269a2.625 2.625 0 113.712 3.712l-9.313 9.313a4.5 4.5 0 01-1.676 1.066l-3.692 1.23a.75.75 0 01-.94-.94l1.23-3.692a4.5 4.5 0 011.066-1.676l9.313-9.313zM10.5 13.5l2.533 1.581.854 5.396L3 21l-.554-10.887 5.396.854 1.581 2.533a3 3 0 011.077 0z" /></svg>
-                                    修改姓名
-                                </button>
                             </div>
                         </div>
                     </header>
 
-                    {/* Main Content */}
-                    <main className="flex-1 max-w-7xl mx-auto px-4 py-8 w-full">
-                        
-                        {/* 分類標籤 */}
-                        <div className="flex gap-2 mb-8 overflow-x-auto pb-2 custom-scrollbar">
+                    <main className="flex-1 max-w-7xl mx-auto px-4 py-6 w-full">
+                        <div className="flex gap-2 mb-6 overflow-x-auto pb-2 custom-scrollbar">
                             {['全部', '概念', '例題', '素養動畫'].map(cat => (
-                                <button 
-                                    key={cat}
-                                    onClick={() => setActiveCategory(cat)}
-                                    className={`px-5 py-2 rounded-full font-bold whitespace-nowrap transition-all ${
-                                        activeCategory === cat 
-                                        ? 'bg-blue-600 text-white shadow-md transform scale-105' 
-                                        : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50'
-                                    }`}
-                                >
-                                    {cat}
-                                </button>
+                                <button key={cat} onClick={() => setActiveCategory(cat)} className={`px-5 py-1.5 rounded-full font-bold text-sm transition-all ${activeCategory === cat ? 'bg-blue-600 text-white' : 'bg-white border border-gray-200 text-gray-500 hover:bg-gray-50'}`}>{cat}</button>
                             ))}
                         </div>
 
-                        {/* 影片列表 */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
                             {filteredVideos.map((video) => {
-                                // 檢查狀態
                                 const hasWatched = user.history.some(h => h.type === 'watch' && h.videoId === video.id);
                                 const hasCorrect = user.history.some(h => h.type === 'quiz' && h.videoId === video.id && h.isCorrect);
 
                                 return (
-                                    <div key={video.id} className="video-card bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden transition-all duration-300 group relative">
-                                        
-                                        {/* 縮圖區域 */}
-                                        <div 
-                                            className="relative aspect-video bg-gray-900 cursor-pointer group-hover:opacity-90"
-                                            onClick={() => {
-                                                setActiveVideo(video);
-                                                recordAction('watch', video.id, video.title);
-                                            }}
-                                        >
-                                            <img 
-                                                src={`https://img.youtube.com/vi/${video.id}/mqdefault.jpg`} 
-                                                alt={video.title} 
-                                                className="w-full h-full object-cover opacity-80"
-                                            />
-                                            <div className="absolute inset-0 flex items-center justify-center">
-                                                <div className="bg-white/20 p-3 rounded-full backdrop-blur-sm group-hover:scale-110 transition">
-                                                    <IconPlay />
-                                                </div>
+                                    <div key={video.id} className="video-card bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden flex flex-col">
+                                        <div className="relative aspect-video bg-black cursor-pointer group" onClick={() => { setActiveVideo(video); recordAction('watch', video.id, video.title); }}>
+                                            <img src={`https://img.youtube.com/vi/${video.id}/mqdefault.jpg`} className="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition" />
+                                            <div className="absolute inset-0 flex items-center justify-center"><IconPlay /></div>
+                                            <div className="absolute top-2 left-2 flex flex-col gap-1">
+                                                <span className="bg-blue-600 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">序號 {video.order.toString().padStart(2, '0')}</span>
+                                                <span className="bg-black/60 text-white text-[10px] px-2 py-0.5 rounded backdrop-blur-sm">{video.cat}</span>
                                             </div>
-                                            
-                                            {/* 標籤群組 */}
-                                            <div className="absolute top-2 left-2 flex gap-1">
-                                                <div className="bg-blue-600 text-white text-xs font-bold px-2 py-1 rounded shadow-sm">
-                                                    學習順序 {video.order.toString().padStart(2, '0')}
-                                                </div>
-                                                <div className="bg-black/60 text-white text-xs px-2 py-1 rounded backdrop-blur-md">
-                                                    {video.cat}
-                                                </div>
-                                            </div>
-
-                                            {/* 完成狀態 */}
-                                            {hasCorrect && (
-                                                <div className="absolute top-2 right-2 bg-green-500 text-white text-xs px-2 py-1 rounded-full flex items-center gap-1 shadow-lg">
-                                                    <IconCheck /> 已完成
-                                                </div>
-                                            )}
+                                            {hasCorrect && <div className="absolute top-2 right-2 bg-green-500 text-white text-[10px] px-2 py-1 rounded-full flex items-center gap-1 shadow-lg border border-white">✅ 已完成</div>}
                                         </div>
-
-                                        {/* 內容區域 */}
-                                        <div className="p-5">
-                                            <h3 
-                                                className="font-bold text-gray-800 mb-3 line-clamp-2 h-12 cursor-pointer hover:text-blue-600"
-                                                onClick={() => {
-                                                    setActiveVideo(video);
-                                                    recordAction('watch', video.id, video.title);
-                                                }}
-                                            >
-                                                {video.title}
-                                            </h3>
-                                            
-                                            {/* 練習題預覽 (點擊展開) */}
-                                            <button 
-                                                onClick={() => {
-                                                    setActiveVideo(video);
-                                                    recordAction('watch', video.id, video.title);
-                                                }}
-                                                className={`w-full py-2 rounded-lg text-sm font-bold flex items-center justify-center gap-2 transition ${
-                                                    hasCorrect 
-                                                    ? 'bg-green-50 text-green-700 border border-green-200' 
-                                                    : 'bg-blue-50 text-blue-600 border border-blue-100 hover:bg-blue-100'
-                                                }`}
-                                            >
-                                                {hasCorrect ? '✅ 複習題目' : '✏️ 觀看並挑戰'}
+                                        <div className="p-4 flex flex-col flex-1">
+                                            <h3 className="font-bold text-gray-800 text-sm mb-4 line-clamp-2 h-10 leading-relaxed">{video.title}</h3>
+                                            <button onClick={() => { setActiveVideo(video); recordAction('watch', video.id, video.title); }} className={`mt-auto w-full py-2 rounded-lg text-xs font-bold transition ${hasCorrect ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-blue-50 text-blue-600 border border-blue-100'}`}>
+                                                {hasCorrect ? '複習題目' : '開始學習'}
                                             </button>
                                         </div>
                                     </div>
@@ -309,52 +196,26 @@
                         </div>
                     </main>
 
-                    {/* 影片播放與作答 Modal */}
                     {activeVideo && (
-                        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm" onClick={() => setActiveVideo(null)}>
-                            <div className="bg-white w-full max-w-4xl rounded-2xl overflow-hidden shadow-2xl flex flex-col md:flex-row max-h-[90vh]" onClick={e => e.stopPropagation()}>
-                                
-                                {/* 左側：影片 */}
-                                <div className="w-full md:w-2/3 bg-black flex items-center justify-center relative group">
-                                    <div className="aspect-w-16 aspect-h-9 w-full">
-                                        <iframe 
-                                            src={`https://www.youtube.com/embed/${activeVideo.id}?autoplay=1`} 
-                                            title={activeVideo.title} 
-                                            frameBorder="0" 
-                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                                            allowFullScreen
-                                            className="w-full h-full"
-                                        ></iframe>
-                                    </div>
+                        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90" onClick={() => setActiveVideo(null)}>
+                            <div className="bg-white w-full max-w-5xl rounded-2xl overflow-hidden shadow-2xl flex flex-col md:flex-row h-auto max-h-[90vh]" onClick={e => e.stopPropagation()}>
+                                <div className="w-full md:w-2/3 bg-black aspect-video md:aspect-auto">
+                                    <iframe src={`https://www.youtube.com/embed/${activeVideo.id}?autoplay=1`} className="w-full h-full" frameBorder="0" allow="autoplay; encrypted-media" allowFullScreen></iframe>
                                 </div>
-
-                                {/* 右側：題目 */}
-                                <div className="w-full md:w-1/3 p-6 flex flex-col bg-gray-50 overflow-y-auto">
-                                    <div className="flex justify-between items-start mb-4">
-                                        <div className="flex gap-2">
-                                            <div className="bg-blue-600 text-white text-xs font-bold px-2 py-1 rounded">#{activeVideo.order}</div>
-                                            <div className="bg-blue-100 text-blue-700 text-xs font-bold px-2 py-1 rounded">{activeVideo.cat}</div>
+                                <div className="w-full md:w-1/3 p-6 flex flex-col bg-white overflow-y-auto">
+                                    <div className="flex justify-between items-start mb-6">
+                                        <div>
+                                            <span className="bg-blue-100 text-blue-700 text-[10px] font-bold px-2 py-1 rounded mr-2">學習順序 {activeVideo.order}</span>
+                                            <h2 className="font-bold text-lg text-gray-800 mt-2">{activeVideo.title}</h2>
                                         </div>
-                                        <button onClick={() => setActiveVideo(null)} className="text-gray-400 hover:text-gray-700 font-bold text-xl">✕</button>
+                                        <button onClick={() => setActiveVideo(null)} className="text-gray-400 text-2xl">✕</button>
                                     </div>
-                                    
-                                    <h3 className="font-bold text-lg text-gray-800 mb-6">{activeVideo.title}</h3>
-                                    
-                                    <div className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex-1 flex flex-col justify-center">
-                                        <div className="flex items-center gap-2 mb-4 text-gray-500 font-bold text-sm">
-                                            <span>📝 隨堂練習</span>
-                                        </div>
-                                        <p className="text-gray-800 font-bold text-lg mb-6 leading-relaxed">{activeVideo.q}</p>
-                                        
-                                        <div className="grid gap-3">
-                                            {activeVideo.options.map((opt, idx) => (
-                                                <button 
-                                                    key={idx}
-                                                    onClick={() => handleQuizAnswer(activeVideo, opt)}
-                                                    className="text-left px-4 py-3 rounded-lg border-2 border-gray-200 hover:border-blue-500 hover:bg-blue-50 transition font-bold text-gray-600 hover:text-blue-700"
-                                                >
-                                                    {opt}
-                                                </button>
+                                    <div className="bg-blue-50 p-5 rounded-2xl border border-blue-100">
+                                        <p className="font-bold text-gray-700 mb-4">隨堂練習：</p>
+                                        <p className="text-gray-800 font-bold mb-6 text-lg">{activeVideo.q}</p>
+                                        <div className="flex flex-col gap-3">
+                                            {activeVideo.options.map((opt, i) => (
+                                                <button key={i} onClick={() => handleQuizAnswer(activeVideo, opt)} className="text-left p-4 rounded-xl border-2 border-white bg-white shadow-sm hover:border-blue-400 hover:text-blue-600 font-bold transition">{opt}</button>
                                             ))}
                                         </div>
                                     </div>
